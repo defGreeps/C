@@ -18,14 +18,15 @@ void Cadastro(Paciente lista[], int *total);
 void Dados(Paciente lista[], int total);
 void Consulta(Paciente lista[], int total);
 void Estatisticas(Paciente lista[], int total);
+void ListaDebug(Paciente lista[], int total);
 
 int main()
 { // Menu principal
   // variáveis
   int opcao;
   bool menu = true;
-  /*float temperatura;
-  int nivel_dor; */
+  float temperatura;
+  int nivel_dor;
 
   int total_pacientes = 0; // Variável para controlar o número total de pacientes cadastrados, iniciada em 0
 
@@ -109,6 +110,8 @@ void Cadastro(Paciente lista[], int *total)
       printf("Cadastrando Paciente ID: %d\n", novo_paciente.id);
       lista[*total] = novo_paciente; // Adiciona o paciente na lista, junto de seu ID para que possa ser identificado depois
       (*total)++;
+
+      ListaDebug(lista, *total);
       break;
 
     case 2: // alterar cadastro
@@ -168,12 +171,23 @@ void Cadastro(Paciente lista[], int *total)
   } while (menu1);
 };
 
+void ListaDebug(Paciente lista[], int total)
+{
+  int i;
+  for (i = 0; i < total; i++)
+  {
+    printf("ID: %d, Nome: %s, Idade: %d, Temperatura: %.2f, Nível de Dor: %d\n", lista[i].id, lista[i].nome, lista[i].idade, lista[i].temperatura, lista[i].nivel_dor);
+  }
+};
+
 void Dados(Paciente lista[], int total)
 {
 
   int opcao;
   int i;
   bool menu = true;
+  float temperatura;
+  int nivel_dor;
 
   Paciente novo_paciente;
 
@@ -224,32 +238,30 @@ void Dados(Paciente lista[], int total)
       }
 
       printf("Digite a temperatura do paciente: \n");
-      scanf("%f", &novo_paciente.temperatura);
+      scanf("%f", &temperatura);
 
-      if (novo_paciente.temperatura < 36.0 || novo_paciente.temperatura > 40.0)
+      if (temperatura < 36.0 || temperatura > 40.0)
       { // Caso a temperatura seja menor que 36 °C ou maior que 40°C considera como inválido
         printf("Valor inválido, insira um número entre 36.0 e 40.0\n\n");
         break;
       }
 
-      lista[indice_encontrado].temperatura = novo_paciente.temperatura;
-
       printf("Em uma escala de 1 a 10, qual seu nível de dor?: \n");
-      scanf("%d", &novo_paciente.nivel_dor);
+      scanf("%d", &nivel_dor);
 
-      if (novo_paciente.nivel_dor < 1 || novo_paciente.nivel_dor > 10)
+      if (nivel_dor < 1 || nivel_dor > 10)
       {
         printf("Valor fora dos parâmetros, tente novamente\n\n");
         break;
       }
-
-      lista[indice_encontrado].nivel_dor = novo_paciente.nivel_dor;
-
-      lista[indice_encontrado] = novo_paciente; // Adiciona o paciente na lista, junto de seu ID para que possa ser identificado depois
+      
+      lista[indice_encontrado].temperatura = temperatura;
+      lista[indice_encontrado].nivel_dor = nivel_dor;
+      ListaDebug(lista, total);
 
       break;
 
-    case 2: // atualizar dados do
+    case 2: // atualizar dados do paciente
       if (total == 0)
       { // Caso não tenha pacientes registrados
         printf("Não há pacientes registrados.\n\n");
@@ -286,28 +298,25 @@ void Dados(Paciente lista[], int total)
       }
 
       printf("Digite a nova temperatura do paciente: \n");
-      scanf("%f", &novo_paciente.temperatura);
+      scanf("%f", &temperatura);
 
-      if (novo_paciente.temperatura < 36.0 || novo_paciente.temperatura > 40.0)
+      if (temperatura < 36.0 || temperatura > 40.0)
       { // Caso a temperatura seja menor que 36 °C ou maior que 40°C considera como inválido
         printf("Valor inválido, insira um número entre 36.0 e 40.0\n\n");
         break;
       }
 
-      lista[indice_encontrado].temperatura = novo_paciente.temperatura;
-
       printf("Em uma escala de 1 a 10, qual seu novo nível de dor?: \n");
-      scanf("%d", &novo_paciente.nivel_dor);
+      scanf("%d", &nivel_dor);
 
-      if (novo_paciente.nivel_dor < 1 || novo_paciente.nivel_dor > 10)
+      if (nivel_dor < 1 || nivel_dor > 10)
       {
         printf("Valor fora dos parâmetros, tente novamente\n\n");
         break;
       }
-
-      lista[indice_encontrado].nivel_dor = novo_paciente.nivel_dor;
-
-      lista[indice_encontrado] = novo_paciente; // Adiciona o paciente na lista
+      
+      lista[indice_encontrado].temperatura = temperatura;
+      lista[indice_encontrado].nivel_dor = nivel_dor;
 
       break;
 
