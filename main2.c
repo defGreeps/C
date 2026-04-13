@@ -40,34 +40,47 @@ int main()
     printf("3) Estatísticas\n");
     printf("4) Finalizar Programa\n\n");
 
-    printf("Escolha uma opção: \n\n");
+    printf("Escolha uma opção: ");
 
-    scanf("%d", &opcao);
+    if (scanf("%d", &opcao) != 1) { //Limpar o buffer e ê a opção
+    printf("Erro: Digite apenas números inteiros!\n");
 
-    switch (opcao)
+    // Limpa o caractere inválido que ficou "preso" no buffer
+    while (getchar() != '\n'); 
+
+    opcao = 0; // Garante que caia no 'if' de número inválido
+}
+
+    if (opcao < 1 || opcao > 4)
     {
-    case 1: // Leva para o menu de Cadastro
-      Cadastro(lista_pacientes, &total_pacientes);
-      break;
+      printf("\n Número inválido, tente novamente\n");
+    } else{
 
-    case 2: // Leva para o menu de preenchimento de Dados
-      Dados(lista_pacientes, total_pacientes);
-      break;
-
-    case 3: // Leva para o menu de estatísticas, onde ficam armazenadas as informações sobre os pacientes
-      Estatisticas(lista_pacientes, total_pacientes);
-      break;
-
-    case 4: // Encerra o programa
-      menu = false;
-      break;
-
-    default: // Caso digite um número fora das opções
-      if (!(opcao >= 1 && opcao <= 4))
+      switch (opcao)
       {
-        printf("Número inválido, tente novamente");
+      case 1: // Leva para o menu de Cadastro
+        Cadastro(lista_pacientes, &total_pacientes);
+        break;
+
+      case 2: // Leva para o menu de preenchimento de Dados
+        Dados(lista_pacientes, total_pacientes);
+        break;
+
+      case 3: // Leva para o menu de estatísticas, onde ficam armazenadas as informações sobre os pacientes
+        Estatisticas(lista_pacientes, total_pacientes);
+        break;
+
+      case 4: // Encerra o programa
+        menu = false;
+        break;
+
+      default: // Caso digite um número fora das opções
+        if (!(opcao >= 1 && opcao <= 4))
+        {
+          printf("Número inválido, tente novamente");
+        }
+        break;
       }
-      break;
     }
   } while (menu);
 
@@ -86,7 +99,7 @@ void Cadastro(Paciente lista[], int *total)
   // menu cadastros
   do
   {
-    printf("1) Realizar cadastro de paciente\n");
+    printf("\n1) Realizar cadastro de paciente\n");
     printf("2) Realizar mudança no cadastro de um paciente\n");
     printf("3) Voltar ao menu principal\n\n");
 
@@ -99,11 +112,11 @@ void Cadastro(Paciente lista[], int *total)
     {
 
     case 1: // cadastro
-      printf("Escreva o nome do paciente: \n");
+      printf("Escreva o nome do paciente: ");
       fgets(novo_paciente.nome, 100, stdin);                     // Escreve o nome do paciente em até 100 caractéres
       novo_paciente.nome[strcspn(novo_paciente.nome, "\n")] = 0; // Faz com que o formato fgets ignore os "/n" escritos na linha para que não apareçam no produto final
 
-      printf("Escreva a idade do paciente: \n");
+      printf("\nEscreva a idade do paciente: ");
       scanf("%d", &novo_paciente.idade);
 
       novo_paciente.id = *total + 1; // O ID de um paciente é determinado pela sua ordem de chegada, começando por 1 e indo até 50, essa função adiciona esses numerais
@@ -193,7 +206,7 @@ void Dados(Paciente lista[], int total)
 
   do
   {
-    printf("1) Registre os dados do paciente\n");
+    printf("\n1) Registre os dados do paciente\n");
     printf("2) Atualize os dados do paciente\n");
     printf("3) Voltar ao menu principal\n\n");
 
@@ -211,7 +224,7 @@ void Dados(Paciente lista[], int total)
       }
 
       int id_busca;
-      printf("Insira a ID do paciente: \n");
+      printf("\nInsira a ID do paciente: ");
       scanf("%d", &id_busca);
 
       while (getchar() != '\n')
