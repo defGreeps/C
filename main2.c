@@ -392,4 +392,9 @@ void Estatisticas(Paciente lista[], int total)
     }
     printf("ID: %d, Nome: %s, Idade: %d, Temperatura: %.2f, Nível de Dor: %d, Prioridade: %d\n", lista[i].id, lista[i].nome, lista[i].idade, lista[i].temperatura, lista[i].nivel_dor, lista[i].prioridade);
   }
+  printf("\nO total de pacientes em nível de Prioridade Minima é de: %d\n", p1);
+  printf("\nO total de pacientes em nível de Prioridade Baixa é de: %d\n", p2);
+  printf("\nO total de pacientes em nível de Prioridade Alta é de: %d\n ", p3);
+  printf("\nO total de pacientes em nível de Emergência é de: %d\n", p4);
+  printf("\nTotal de pacientes: %d\n", total);
 };
