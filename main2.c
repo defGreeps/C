@@ -13,12 +13,11 @@ typedef struct
   int nivel_dor;
   int prioridade;
 } Paciente;
-
+  
 void Cadastro(Paciente lista[], int *total);
 void Dados(Paciente lista[], int total);
-void Consulta(Paciente lista[], int total);
-void Estatisticas(Paciente lista[], int total);
-void ListaDebug(Paciente lista[], int total);
+int Consulta(Paciente lista[], int id, int total);
+void Estatisticas(Paciente lista[],int total);
 
 int main()
 { // Menu principal
@@ -40,47 +39,34 @@ int main()
     printf("3) Estatísticas\n");
     printf("4) Finalizar Programa\n\n");
 
-    printf("Escolha uma opção: ");
+    printf("Escolha uma opção: \n\n");
 
-    if (scanf("%d", &opcao) != 1) { //Limpar o buffer e ê a opção
-    printf("Erro: Digite apenas números inteiros!\n");
+    scanf("%d", &opcao);
 
-    // Limpa o caractere inválido que ficou "preso" no buffer
-    while (getchar() != '\n'); 
-
-    opcao = 0; // Garante que caia no 'if' de número inválido
-}
-
-    if (opcao < 1 || opcao > 4)
+    switch (opcao)
     {
-      printf("\n Número inválido, tente novamente\n");
-    } else{
+    case 1: // Leva para o menu de Cadastro
+      Cadastro(lista_pacientes, &total_pacientes);
+      break;
 
-      switch (opcao)
+    case 2: // Leva para o menu de preenchimento de Dados
+      Dados(lista_pacientes, total_pacientes);
+      break;
+
+    case 3: // Leva para o menu de estatísticas, onde ficam armazenadas as informações sobre os pacientes
+      Estatisticas(lista_pacientes, total_pacientes);
+      break;
+
+    case 4: // Encerra o programa
+      menu = false;
+      break;
+
+    default: // Caso digite um número fora das opções
+      if (!(opcao >= 1 && opcao <= 4))
       {
-      case 1: // Leva para o menu de Cadastro
-        Cadastro(lista_pacientes, &total_pacientes);
-        break;
-
-      case 2: // Leva para o menu de preenchimento de Dados
-        Dados(lista_pacientes, total_pacientes);
-        break;
-
-      case 3: // Leva para o menu de estatísticas, onde ficam armazenadas as informações sobre os pacientes
-        Estatisticas(lista_pacientes, total_pacientes);
-        break;
-
-      case 4: // Encerra o programa
-        menu = false;
-        break;
-
-      default: // Caso digite um número fora das opções
-        if (!(opcao >= 1 && opcao <= 4))
-        {
-          printf("Número inválido, tente novamente");
-        }
-        break;
+        printf("Número inválido, tente novamente");
       }
+      break;
     }
   } while (menu);
 
@@ -99,7 +85,7 @@ void Cadastro(Paciente lista[], int *total)
   // menu cadastros
   do
   {
-    printf("\n1) Realizar cadastro de paciente\n");
+    printf("1) Realizar cadastro de paciente\n");
     printf("2) Realizar mudança no cadastro de um paciente\n");
     printf("3) Voltar ao menu principal\n\n");
 
@@ -112,11 +98,11 @@ void Cadastro(Paciente lista[], int *total)
     {
 
     case 1: // cadastro
-      printf("Escreva o nome do paciente: ");
+      printf("Escreva o nome do paciente: \n");
       fgets(novo_paciente.nome, 100, stdin);                     // Escreve o nome do paciente em até 100 caractéres
       novo_paciente.nome[strcspn(novo_paciente.nome, "\n")] = 0; // Faz com que o formato fgets ignore os "/n" escritos na linha para que não apareçam no produto final
 
-      printf("\nEscreva a idade do paciente: ");
+      printf("Escreva a idade do paciente: \n");
       scanf("%d", &novo_paciente.idade);
 
       novo_paciente.id = *total + 1; // O ID de um paciente é determinado pela sua ordem de chegada, começando por 1 e indo até 50, essa função adiciona esses numerais
@@ -124,7 +110,7 @@ void Cadastro(Paciente lista[], int *total)
       lista[*total] = novo_paciente; // Adiciona o paciente na lista, junto de seu ID para que possa ser identificado depois
       (*total)++;
 
-      ListaDebug(lista, *total);
+      //ListaDebug(lista, *total);
       break;
 
     case 2: // alterar cadastro
@@ -184,14 +170,14 @@ void Cadastro(Paciente lista[], int *total)
   } while (menu1);
 };
 
-void ListaDebug(Paciente lista[], int total)
+/*void ListaDebug(Paciente lista[], int total) // Função usada só para testar a funcionalidade do código
 {
   int i;
   for (i = 0; i < total; i++)
   {
     printf("ID: %d, Nome: %s, Idade: %d, Temperatura: %.2f, Nível de Dor: %d\n", lista[i].id, lista[i].nome, lista[i].idade, lista[i].temperatura, lista[i].nivel_dor);
   }
-};
+};*/
 
 void Dados(Paciente lista[], int total)
 {
@@ -206,7 +192,7 @@ void Dados(Paciente lista[], int total)
 
   do
   {
-    printf("\n1) Registre os dados do paciente\n");
+    printf("1) Registre os dados do paciente\n");
     printf("2) Atualize os dados do paciente\n");
     printf("3) Voltar ao menu principal\n\n");
 
@@ -224,7 +210,7 @@ void Dados(Paciente lista[], int total)
       }
 
       int id_busca;
-      printf("\nInsira a ID do paciente: ");
+      printf("Insira a ID do paciente: \n");
       scanf("%d", &id_busca);
 
       while (getchar() != '\n')
@@ -270,7 +256,8 @@ void Dados(Paciente lista[], int total)
       
       lista[indice_encontrado].temperatura = temperatura;
       lista[indice_encontrado].nivel_dor = nivel_dor;
-      ListaDebug(lista, total);
+      lista[indice_encontrado].prioridade = Consulta(lista, lista[indice_encontrado].id, total);
+      //ListaDebug(lista, total);
 
       break;
 
@@ -330,6 +317,7 @@ void Dados(Paciente lista[], int total)
       
       lista[indice_encontrado].temperatura = temperatura;
       lista[indice_encontrado].nivel_dor = nivel_dor;
+      lista[indice_encontrado].prioridade = Consulta(lista, lista[indice_encontrado].id, total);
 
       break;
 
@@ -347,12 +335,61 @@ void Dados(Paciente lista[], int total)
   } while (menu);
 };
 
-void Consulta(Paciente lista[], int total)
+int Consulta(Paciente lista[], int id, int total)
 {
-  printf("Tela de Consulta\n");
-};
+  int i;
+  float temperatura;
+  int nivel_dor;
+  int prioridade;
+  printf("Total: %d\n", total);
+  
+    for (i = 0; i < total; i++)
+    {
+      printf("ID: %d, Temperatura: %.2f, Nível de Dor: %d\n", lista[i].id, lista[i].temperatura, lista[i].nivel_dor);
+      if (lista[i].id == id)
+      {
+        if ((lista[i].temperatura >= 39 && lista[i].temperatura <= 40) || (lista[i].nivel_dor >= 9 && lista[i].nivel_dor <= 10)){
+          prioridade = 4;
+        }
+        else if ((lista[i].temperatura >= 38 && lista[i].temperatura < 39) || (lista[i].nivel_dor >= 7 && lista[i].nivel_dor < 9)){
+          prioridade = 3;
+        }
+        else if (lista[i].nivel_dor >= 5 && lista[i].nivel_dor < 7){
+          prioridade = 2;
+        } else {
+          prioridade = 1;
+        }
+      }
+    }
+    return prioridade;
+}
 
 void Estatisticas(Paciente lista[], int total)
 {
-  printf("Tela de Estatisticas\n");
+  int i;
+  int p1 = 0, p2 = 0, p3 = 0, p4 = 0;
+
+  printf("Tabela de Valores\n");
+    printf("Nível 1) Prioridade Minima.\n");
+    printf("Nível 2) Prioridade Baixa\n");
+    printf("Nível 3) Prioridade Alta\n");
+    printf("Nível 4) Emergência.\n");
+  for (i = 0; i < total; i++)
+  {
+    
+    if (lista[i].prioridade == 1){
+      p1++;
+    }
+    
+    if (lista[i].prioridade == 2){
+      p2++;
+    }
+    if (lista[i].prioridade == 3){
+      p3++;
+    }
+    if (lista[i].prioridade == 4){
+      p4++;
+    }
+    printf("ID: %d, Nome: %s, Idade: %d, Temperatura: %.2f, Nível de Dor: %d, Prioridade: %d\n", lista[i].id, lista[i].nome, lista[i].idade, lista[i].temperatura, lista[i].nivel_dor, lista[i].prioridade);
+  }
 };
